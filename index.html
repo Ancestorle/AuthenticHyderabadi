@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyderabad Bites | مطعم لوقمة حيدراباد</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --charcoal: #121212;
+            --maroon: #800000;
+            --gold: #D4AF37;
+            --cream: #f8f5f0;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--charcoal);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Language Toggle Styling */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--gold);
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .cta-buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 10px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--maroon);
+            color: white;
+            border: 2px solid var(--maroon);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            box-shadow: 0 0 20px var(--maroon);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--gold);
+            color: black;
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--gold);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 15px;
+            border: 5px solid var(--maroon);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: #1e1e1e;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border-bottom: 4px solid var(--maroon);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(178, 34, 34, 0.3);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-info h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            filter: grayscale(1) invert(1);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 1000;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 50px 10%;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .social-icons a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        /* RTL Support */
+        [dir="rtl"] {
+            text-align: right;
+        }
+        
+        [dir="rtl"] .lang-switch {
+            right: auto;
+            left: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="lang-switch" onclick="toggleLanguage()">العربية</button>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1 id="hero-title">Authentic <span>Hyderabadi</span> Flavors <br> in Kuwait</h1>
+            <p id="hero-sub">Experience the Royal Taste of Nizams</p>
+            <div class="cta-buttons">
+                <a href="tel:+96560060248" class="btn btn-primary" id="btn-call"><i class="fas fa-phone"></i> Call to Order</a>
+                <a href="https://maps.app.goo.gl/YourGoogleMapsLink" target="_blank" class="btn btn-secondary" id="btn-visit">Visit Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-img" data-aos="fade-right">
+                <img src="Screen.jpg" alt="Kuwaitpis">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h2 class="section-title" id="about-title" style="text-align: left;">Our Story</h2>
+                <p id="about-p1">Hyderabad Bites brings the legendary spices and traditional slow-cooking methods of Hyderabad directly to the heart of Ardiya, Kuwait.</p>
+                <p id="about-p2">Every Biryani we serve is a masterpiece, crafted with premium long-grain basmati rice, hand-picked spices, and the freshest ingredients.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Showcase -->
+    <section id="menu" style="background: #0a0a0a;">
+        <h2 class="section-title" id="menu-title">Signature Dishes</h2>
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-card" data-aos="zoom-in">
+                <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=500&q=80" alt="Biryani">
+                <div class="menu-info">
+                    <h3>Hyderabadi Dum Biryani</h3>
+                    <p>Authentic spice-infused rice with tender meat. 🌶️🌶️</p>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="menu-card" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=500&q=80" alt="Kebabs">
+                <div class="menu-info">
+                    <h3>Seekh Kebabs</h3>
+                    <p>Juicy, flame-grilled perfection. 🌶️</p>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="menu-card" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=500&q=80" alt="Curry">
+                <div class="menu-info">
+                    <h3>Butter Chicken</h3>
+                    <p>Rich, creamy, and mildly sweet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="contact">
+        <h2 class="section-title" id="contact-title">Find Us</h2>
+        <div class="contact-container">
+            <div class="contact-info" data-aos="fade-up">
+                <h3 style="color:var(--gold); margin-bottom: 20px;">Hyderabad Bites Restaurant</h3>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--maroon);"></i> 7WV6+RXX, Ardiya, Kuwait</p>
+                <p><i class="fas fa-phone" style="color:var(--maroon); margin-top: 15px;"></i> +965 6006 0248</p>
+                <p><i class="fas fa-clock" style="color:var(--maroon); margin-top: 15px;"></i> Open Daily: 12:00 PM - 12:00 AM</p>
+                <a href="tel:+96560060248" class="btn btn-primary" style="margin-top:20px; width:100%; text-align:center;">Call Now to Order</a>
+            </div>
+            <div class="map-box" data-aos="fade-up">
+                <!-- Replace with actual Google Maps Embed -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3478.4312!2d47.9315!3d29.2974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDE3JzUwLjYiTiA0N8KwNTUnNTMuNCJF!5e0!3m2!1sen!2skw!4v1625000000000" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating -->
+    <a href="https://wa.me/96560060248" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <h2 style="color:var(--gold)">Hyderabad Bites</h2>
+        <p>مطعم لوقمة حيدراباد</p>
+        <div class="social-icons" style="margin: 20px 0;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p style="font-size: 0.8rem; color: #555;">&copy; 2026 Hyderabad Bites Restaurant Kuwait. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        let currentLang = 'en';
+
+        const content = {
+            en: {
+                toggle: 'العربية',
+                heroTitle: 'Authentic <span>Hyderabadi</span> Flavors <br> in Kuwait',
+                heroSub: 'Experience the Royal Taste of Nizams',
+                btnCall: '<i class="fas fa-phone"></i> Call to Order',
+                btnVisit: 'Visit Us',
+                aboutTitle: 'Our Story',
+                aboutP1: 'Hyderabad Bites brings the legendary spices and traditional slow-cooking methods of Hyderabad directly to the heart of Ardiya, Kuwait.',
+                aboutP2: 'Every Biryani we serve is a masterpiece, crafted with premium long-grain basmati rice and hand-picked spices.',
+                menuTitle: 'Signature Dishes',
+                contactTitle: 'Find Us'
+            },
+            ar: {
+                toggle: 'English',
+                heroTitle: 'نكهات <span>حيدر أباد</span> الأصلية <br> في قلب الكويت',
+                heroSub: 'استمتع بالمذاق الملكي الأصيل',
+                btnCall: '<i class="fas fa-phone"></i> اتصل للطلب',
+                btnVisit: 'تفضل بزيارتنا',
+                aboutTitle: 'قصتنا',
+                aboutP1: 'يقدم مطعم لوقمة حيدر أباد التوابل الأسطورية وطرق الطهي البطيء التقليدية من حيدر أباد مباشرة إلى قلب العارضية، الكويت.',
+                aboutP2: 'كل طبق برياني نقدمه هو تحفة فنية، مصنوعة من أرز بسمتي فاخر طويل الحبة وتوابل مختارة يدوياً.',
+                menuTitle: 'الأطباق المميزة',
+                contactTitle: 'موقعنا'
+            }
+        };
+
+        function toggleLanguage() {
+            const html = document.documentElement;
+            if (currentLang === 'en') {
+                currentLang = 'ar';
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+            } else {
+                currentLang = 'en';
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', 'en');
+            }
+
+            document.querySelector('.lang-switch').textContent = content[currentLang].toggle;
+            document.getElementById('hero-title').innerHTML = content[currentLang].heroTitle;
+            document.getElementById('hero-sub').textContent = content[currentLang].heroSub;
+            document.getElementById('btn-call').innerHTML = content[currentLang].btnCall;
+            document.getElementById('btn-visit').textContent = content[currentLang].btnVisit;
+            document.getElementById('about-title').textContent = content[currentLang].aboutTitle;
+            document.getElementById('about-p1').textContent = content[currentLang].aboutP1;
+            document.getElementById('about-p2').textContent = content[currentLang].aboutP2;
+            document.getElementById('menu-title').textContent = content[currentLang].menuTitle;
+            document.getElementById('contact-title').textContent = content[currentLang].contactTitle;
+        }
+    </script>
+</body>
+</html>
